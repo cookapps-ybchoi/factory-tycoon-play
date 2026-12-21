@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 734 302" role="img" aria-label="Factory Tycoon">
+<defs>
+  <linearGradient id="ice" x2="0" y2="1">
+    <stop stop-color="white"/><stop offset=".58" stop-color="#fff"/><stop offset="1" stop-color="#d6f5ff"/>
+  </linearGradient>
+  <linearGradient id="sun" x2=".05" y2="1">
+    <stop stop-color="#fff398"/><stop offset=".36" stop-color="#ffdf45"/><stop offset="1" stop-color="#ffb616"/>
+  </linearGradient>
+  <linearGradient id="spark" x2=".4" y2="1">
+    <stop stop-color="#fff790"/><stop offset=".45" stop-color="#ffcb12"/><stop offset="1" stop-color="#ff8500"/>
+  </linearGradient>
+  <path id="F" d="M0 0H68V23H28V40H61V63H28V94H0Z"/>
+  <path id="A" fill-rule="evenodd" d="M0 94 28 0H65L93 94H63L59 78H33L29 94ZM39 57H54L46 25Z"/>
+  <path id="C" d="M83 33 58 37Q56 22 43 22Q27 22 27 47T43 72Q56 72 59 56L84 62Q78 96 42 96Q-1 96-1 47Q-1-2 43-2Q77-2 83 33Z"/>
+  <path id="T" d="M0 0H79V24H54V94H25V24H0Z"/>
+  <path id="O" fill-rule="evenodd" d="M0 47Q0-2 45-2T90 47T45 96T0 47ZM28 47Q28 73 45 73T62 47T45 21T28 47Z"/>
+  <path id="R" fill-rule="evenodd" d="M0 0H46Q82 0 82 31Q82 51 64 58L86 94H54L36 63H28V94H0ZM28 21V43H42Q54 43 54 32T42 21Z"/>
+  <path id="Y" d="M0 0H31L47 34 63 0H94L61 60V94H33V60Z"/>
+  <path id="N" d="M0 0H28L59 49V0H86V94H59L27 46V94H0Z"/>
+  <g id="factory">
+    <use xlink:href="#F"/><use xlink:href="#A" x="61"/><use xlink:href="#C" x="154"/>
+    <use xlink:href="#T" x="238"/><use xlink:href="#O" x="318"/><use xlink:href="#R" x="414"/><use xlink:href="#Y" x="493"/>
+  </g>
+  <g id="tycoon" transform="translate(2 107) scale(1.1 1.08)">
+    <use xlink:href="#T"/><use xlink:href="#Y" x="80"/><use xlink:href="#C" x="165"/>
+    <use xlink:href="#O" x="253"/><use xlink:href="#O" x="348"/><use xlink:href="#N" x="444"/>
+  </g>
+  <g id="words"><use xlink:href="#factory"/><use xlink:href="#tycoon"/></g>
+  <path id="bolt" transform="translate(31 0)" d="M624 10 698 19 646 73 674 77 582 159 611 96 578 91Z"/>
+</defs>
+<g stroke-linejoin="round">
+  <g transform="translate(48 58) rotate(-4) skewX(-10)">
+    <use xlink:href="#words" y="13" stroke="#092844" fill="#092844" stroke-width="22"/>
+    <use xlink:href="#words" y="3" stroke="#143d60" fill="#143d60" stroke-width="23"/>
+    <use xlink:href="#factory" y="6" fill="#7dc3dd"/>
+    <use xlink:href="#tycoon" y="6" fill="#ef771e"/>
+    <use xlink:href="#factory" fill="url(#ice)"/>
+    <use xlink:href="#tycoon" fill="url(#sun)"/>
+  </g>
+  <use xlink:href="#bolt" y="8" fill="#793016" stroke="#102f4e" stroke-width="10"/>
+  <use xlink:href="#bolt" y="4" fill="#ed7312" stroke="#dd620f" stroke-width="4"/>
+  <use xlink:href="#bolt" fill="url(#spark)" stroke="#ffeb65" stroke-width="3"/>
+</g>
+</svg>
