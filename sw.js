@@ -7,6 +7,19 @@ function assetURL(url) {
   return url.startsWith(ROOT) &&
     /^assets\/[a-f0-9]{64}\.(js|css|webp|png|jpg|svg|mp3|ttf|woff2)$/.test(url.slice(ROOT.length))
 }
+// GitHub Pages can serve the bare URL from a different edge cache entry than
+// a versioned URL. Only the document gets a fresh lookup. Keep its ETag so
+// an unchanged build can still return 304 without downloading another body.
+function currentDocument(url, tag) {
+  const target = new URL(url)
+  target.search = ''
+  target.hash = ''
+  target.searchParams.set('__ft_check', Date.now().toString(36))
+  return fetch(target, {
+    cache: 'no-store', mode: 'same-origin',
+    headers: tag ? { 'If-None-Match': tag } : {},
+  })
+}
 async function remember(response) {
   if (response.ok && response.headers.get('content-type')?.startsWith('text/html')) {
     await (await caches.open(CACHE)).put(ROOT, response)
@@ -16,7 +29,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
     const page = clients.find(c => documents.includes(c.url.split(/[?#]/)[0]))
-    const response = await fetch(page?.url || ROOT, { cache: 'no-cache' })
+    const response = await currentDocument(page?.url || ROOT)
     await remember(response)
     await self.skipWaiting()
   })())
@@ -26,10 +39,8 @@ self.addEventListener('activate', event => event.waitUntil(self.clients.claim())
 async function navigate(req) {
   const saved = await caches.match(ROOT, { cacheName: CACHE }).catch(() => undefined)
   const tag = saved?.headers.get('etag')
-  const headers = new Headers(req.headers)
-  if (tag) headers.set('If-None-Match', tag)
   try {
-    const response = await fetch(req, { cache: 'no-store', headers })
+    const response = await currentDocument(req.url, tag)
     if (response.status === 304 && saved) return { page: saved }
     if (!response.ok) return { page: saved || response }
     return { page: response, update: remember(response.clone()).catch(() => {}) }

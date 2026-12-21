@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="b6731d9d18cd3f853283c40d7320f950adadf0f1fda1349d7c059ed6712ba137"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -338,7 +338,30 @@
   }, { once: true })
 })()
 </script>
-<main id="game"><div id="scene"></div><div id="markers"></div><div id="layer"></div><div id="ranks"></div><div id="toast" role="status"></div></main><script>(function startWeb(files) {
+<main id="game"><div id="scene"></div><div id="markers"></div><div id="layer"></div><div id="ranks"></div><div id="toast" role="status"></div></main><script>(async function startWeb(files) {
+  // Before the worker controls a navigation (including HTTP cache restores),
+  // compare the shell before launching any game code. Never reload live play.
+  const page = new URL(location.href)
+  const onlineURL = /^https?:$/.test(page.protocol)
+  const nav = performance.getEntriesByType('navigation')[0]
+  if (page.searchParams.has('__ft_update')) {
+    page.searchParams.delete('__ft_update')
+    history.replaceState(history.state, '', page)
+  } else if (onlineURL && !nav?.workerStart) {
+    const check = new URL('./index.html', page)
+    check.searchParams.set('__ft_check', Date.now().toString(36))
+    try {
+      const response = await fetch(check, { cache: 'no-store', mode: 'same-origin', signal: AbortSignal.timeout(5000) })
+      if (response.ok) {
+        const latest = (await response.text()).match(/<meta name="ft-build" content="([a-f0-9]{64})">/)?.[1]
+        if (latest && latest !== document.querySelector('meta[name="ft-build"]').content) {
+          page.searchParams.set('__ft_update', latest)
+          location.replace(page)
+          return
+        }
+      }
+    } catch { /* Start from the available document offline. */ }
+  }
   const wiki = /^#wiki(?:\/|$)/.test(location.hash)
   const entry = wiki ? files.wiki : files.game
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
@@ -354,7 +377,7 @@
         .map(item => item.name).filter(url => url.startsWith(prefix))
       sw.controller?.postMessage({ type: 'ft-loaded', urls })
     })
-    sw.register('./sw.js').catch(() => {})
+    sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => {})
   }
 
   const failed = () => {
