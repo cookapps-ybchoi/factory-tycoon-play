@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="dd3f81858f25ce871f8d25a69da64b902599b902f2621bde1846d7997786969c"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="6a622046ed018599794373c8532e7bfe36d587ffd7e08d2af80a629317caf029"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -330,6 +330,18 @@
   }, { once: true })
 })()
 </script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Lift the sidebar artwork's midtones, preserving shadow detail and white highlights. -->
+    <filter id="hudColor" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0 .105 .265 .46 .63 .78 .89 .96 1"/>
+        <feFuncG type="table" tableValues="0 .118 .29 .465 .635 .77 .88 .95 1"/>
+        <feFuncB type="table" tableValues="0 .125 .31 .495 .66 .8 .9 .965 1"/>
+      </feComponentTransfer>
+    </filter>
+  </defs>
+</svg>
 <main id="game"><div id="scene"></div><div id="markers"></div><div id="layer"></div><div id="ranks"></div><div id="toast" role="status"></div></main><script>(async function startWeb(files) {
   // Before the worker controls a navigation (including HTTP cache restores),
   // compare the shell before launching any game code. Never reload live play.
@@ -394,7 +406,8 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/a90690b61d270439ec79f4ce54b9a6ac034a3a5dd6cdaaa9138198682ca51c03.js","game":"./assets/9b367d6c9993bb3a5020cb92e2cf40f6f05a09d595e07aa31863313e4afa9cb1.js","wiki":"./assets/cfd2ab762d01217ba34147cbfe3fac2ed65d6ac342cfbf3f0ef60ba33c90c11f.js","styles":"./assets/540c6d08ccbe30ceb068268ee279e0262534e38bef9ca603646315c46b26e1be.css"})</script></body></html>
+})({"packs":"./assets/a90690b61d270439ec79f4ce54b9a6ac034a3a5dd6cdaaa9138198682ca51c03.js","game":"./assets/b0911b680a5e9918ab1078d111bec7514a004d79761baba91cea882b7870a770.js","wiki":"./assets/378e679dccd7cd1367465c7002c5480f926076b49e3c84610f724f2ae02fab24.js","styles":"./assets/20c6c7d5dfad8f78b7ad4feefc7dd1e8b07362ad798ebd7a4aef962231eb32aa.css"})</script></body></html>
+
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
 
