@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="d26f4457523cde29a83d2b74cd580e587c2c83443b88a9a13cc0d98c0f95796a"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="530ea99c61e1e58a881843fda5c8e475ade1c8725c9e154271415f3dad1326cb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -114,40 +114,39 @@
 @keyframes studioExit {
   to { opacity: 0; visibility: hidden; }
 }
+#boot .loadingTitle::after {
+  content: '';
+  position: absolute;
+  inset: 50% 0 0;
+  z-index: -1;
+  background: linear-gradient(transparent, #03274899 85%);
+}
 #boot .loadingPanel {
   box-sizing: border-box;
   position: absolute;
   bottom: max(8%, calc(env(safe-area-inset-bottom, 0px) + 14px));
   left: 50%;
   transform: translateX(-50%);
-  width: min(600px, 91vw);
-  padding: 20px clamp(15px, 4vw, 38px) 16px;
-  border-radius: 24px;
-  background: linear-gradient(#07456df2, #04294cec);
-  box-shadow: inset 0 2px #ffffff4a, 0 5px 0 #04233ac9, 0 10px 22px #00234455;
-  border: 2px solid #a1edff;
+  width: min(1024px, 86vw);
+  text-align: center;
   color: white;
-  font: 650 clamp(15px, 1.55vw, 19px)/1.5 system-ui, sans-serif;
+  font: 700 clamp(15px, 1.6vw, 21px)/1.4 Jua, system-ui, sans-serif;
+  text-shadow: 0 2px 2px #032443, 0 0 6px #032443;
 }
 .loadingTip {
-  min-height: 3em;
-  display: grid;
-  align-content: center;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 .loadingTip:lang(ko) {
+  font-weight: 400;
   word-break: keep-all;
 }
-.loadingLabel {
-  display: block;
-  color: #a3eeff;
-  font-size: .83em;
-}
 .loadingTrack {
-  height: 8px;
-  margin: 14px 0 9px;
-  border-radius: 8px;
+  box-sizing: border-box;
+  height: clamp(12px, 1.2vw, 17px);
+  margin-top: 12px;
+  border: 2px solid #062744;
+  border-radius: 20px;
   overflow: hidden;
   background: #011b35;
   box-shadow: 0 1px #ffffff35;
@@ -164,17 +163,12 @@
 @keyframes titleSweep {
   to { transform: translateX(150%); }
 }
-@media (max-width: 540px) {
-  .loadingTip { min-height: 4.5em; }
-}
 @media (max-height: 420px) {
   #boot .loadingPanel {
-    bottom: max(5%, env(safe-area-inset-bottom, 0px));
-    padding: 9px 14px;
+    bottom: max(6%, calc(env(safe-area-inset-bottom, 0px) + 8px));
     font-size: 14px;
-    border-radius: 17px;
   }
-  .loadingTrack { margin: 7px 0 4px; height: 6px; }
+  .loadingTrack { margin-top: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   #boot .studioScreen { display: none; }
@@ -270,7 +264,6 @@
     <div class="loadingPanel">
       <div class="loadingTip"></div>
       <div class="loadingTrack" aria-hidden="true"></div>
-      <span class="loadingLabel"></span>
     </div>
   </div>
   <div class="studioScreen"><div class="studioMark" role="img" aria-label="Burger Monster"><i class="studioSymbol"></i><i class="studioTop"></i><i class="studioBase"></i></div></div>
@@ -313,9 +306,8 @@
       '駅に届けた荷物はどこへ？ 列車を見ると、クレーンが貨車に積み込む様子が見られます。',
       '送到车站的货物去哪儿了？查看列车，就能看到起重机把货物装上车厢。'],
   ]
-  const label = boot.querySelector('.loadingLabel')
   const line = boot.querySelector('.loadingTip')
-  label.textContent = ['공장을 준비하고 있어요', 'Getting your factory ready', '工場を準備しています', '正在准备工厂'][language]
+  boot.setAttribute('aria-label', ['공장을 준비하고 있어요', 'Getting your factory ready', '工場を準備しています', '正在准备工厂'][language])
   let index = Math.floor(Math.random() * tips.length)
   function show() {
     line.textContent = tips[index][language]
@@ -402,7 +394,7 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/0bf3ec82516cc2ab36a3e68302b28ba7ff496f385085f78d3da7c599d62bba6d.js","game":"./assets/5e35764c2092b3ddc9185e82c78e330584b4824a2a23de2338af6e747e2d3cb4.js","wiki":"./assets/0771f9de136b1fd34b6bd2f5a1466e8ed58c50f4d64caa852d3fb5b8b3e2fcb8.js","styles":"./assets/6010bb7fc35845f17c814117f72c56082a0229209c5c5623e96187dc3236b097.css"})</script></body></html>
+})({"packs":"./assets/8005dd59077b77136d669b076325c26df2b5fcbca519e5e11569e7244dc26180.js","game":"./assets/9bd2280bd3346569a2beb5d9365a1fb59bac9b80ca0c270c9fc0c9db4699c1e8.js","wiki":"./assets/35ec061685c9132c90a46b594180e20c60cd43535e306573f7215534cc7fa81d.js","styles":"./assets/d852a6df20397efe6988c5b4e7a8e081fdb4257e5a2166e6ee241aff22880c29.css"})</script></body></html>
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
 
