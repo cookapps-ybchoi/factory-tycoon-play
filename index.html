@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="e891d36537b39fadc5ebe5a7429e1177858c9f9240c916078d2346a1915cf206"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="5740a67f2e35acccb4b7aae05939a033dfcbcb62ff0d8d10d8e677588b175634"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -381,7 +381,23 @@
         .map(item => item.name).filter(url => url.startsWith(prefix))
       sw.controller?.postMessage({ type: 'ft-loaded', urls })
     })
-    sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => {})
+    const register = () => sw.register('./sw.js', { updateViaCache: 'none' }).catch(() => {})
+    const refresh = () => {
+      if (sw.controller) sw.controller.postMessage({ type: 'ft-refresh' })
+      else register()
+    }
+    if (!wiki) {
+      addEventListener('online', refresh)
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && navigator.onLine) refresh()
+      })
+      document.getElementById('boot')?.addEventListener('loadingDone', () => {
+        setTimeout(() => {
+          if (navigator.onLine) sw.ready.then(reg => reg.active?.postMessage({ type: 'ft-art' }))
+        }, 1500)
+      }, { once: true })
+    }
+    register()
   }
 
   const failed = () => {
@@ -406,7 +422,7 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/6355dac43504b7ca3a980b4333df3bb6e89fcab7e7bc62ae83479f7231bae91d.js","game":"./assets/5647568f07f9433a889d9803bc68843cf1a2e048961d2fd1b155fed84cd4cda6.js","wiki":"./assets/815b6d14ad209ede2f19f874951798fe2cd4520a3a2aaba699618d0ca311a5ea.js","styles":"./assets/e6033914382c606bdefa9522d639e29349b681f72e2250fcdcfe9b1c58747253.css"})</script></body></html>
+})({"packs":"./assets/6355dac43504b7ca3a980b4333df3bb6e89fcab7e7bc62ae83479f7231bae91d.js","game":"./assets/1abfe4a77f09bd8a9c5e9e986b3f62010d1c11082bf2933fa1dda0a616261634.js","wiki":"./assets/4806ddd5cafdfa723510a545b011c40d3d5f5dc662d43ceeabd8c8d3c479f81d.js","styles":"./assets/e59f13d880ea4b24c2884b03c7f612e4da4ac897e0e1b25e3131ed4d06343c04.css"})</script></body></html>
 
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
