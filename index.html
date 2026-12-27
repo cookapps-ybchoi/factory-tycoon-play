@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="925ba0a1531b8935abf0c327e31664cafbd921860465bed7a2d2c697ede23bcb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="4b3582d022f05538ccd58311531ca14399d88d9df5d7c470c16e84d8aa44a5e1"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -180,98 +180,74 @@
   #boot .studioScreen { display: none; }
 }
 :is(#layer .cover, #boot .loadingTitle) {
-  background-color: #1188cb;
-  background-image: linear-gradient(transparent 65%, #03234524 80%, #03244391 100%), var(--harbor, linear-gradient(#42c0ff, #076997));
-  background-position: center;
-  background-size: cover;
-  background-repeat: no-repeat;
+  --city-art: var(--title-city, var(--harbor, none));
+  background: linear-gradient(transparent 55%, #01163280 100%),
+    #092545 var(--city-art) center top / cover no-repeat;
   isolation: isolate;
 }
-.brandTitle {
-  --title-inset: var(--cutout-top, env(safe-area-inset-top, 0px));
-  background: var(--wordmark) center / contain no-repeat;
-  position: absolute;
-  width: min(37vw, 61vh);
-  aspect-ratio: 734/302;
-  top: max(4vh, calc(var(--title-inset) + 6px));
-  left: 52.6%;
-  transform: translateX(-50%);
-  filter: drop-shadow(0 6px 4px #002d5f45);
-  margin: 0;
-  padding: 0;
-  pointer-events: none;
-}
-/* Centre the script on TYCOON, excluding the lightning bolt. */
-.brandTitle::after {
-  content: '';
-  position: absolute;
-  top: 91%;
-  left: 2.8%;
-  width: 86%;
-  aspect-ratio: 4880 / 1280;
-  background: var(--landmark-neon, none) center / contain no-repeat;
-}
-@media (min-aspect-ratio: 19/10) {
-
+/* Keep both towers inside the crop on squarer tablets. */
+@media (orientation: landscape) and (max-aspect-ratio: 8/5) {
   :is(#layer .cover, #boot .loadingTitle) {
-    background-position: center 46%;
+    background: #061835;
   }
-}
-@media (max-aspect-ratio: 8/5) {
-
-  :is(#layer .cover, #boot .loadingTitle) {
-    background: linear-gradient(#087da9 45%, #00547a 78%, #033156);
-  }
-
   :is(#layer .cover, #boot .loadingTitle)::before {
     content: '';
     position: absolute;
     z-index: -1;
     inset: 0 0 auto;
-    height: 56.3vw;
-    background: var(--harbor, linear-gradient(#42c0ff, #076997)) center / cover;
-    mask-image: linear-gradient(#000 84%, transparent);
+    height: 61.875vw;
+    background: var(--city-art) center / cover no-repeat;
+    mask-image: linear-gradient(#000 73%, transparent);
   }
 }
-@media (max-aspect-ratio: 6/5) {
-
-  :is(#layer .cover, #boot .loadingTitle)::before {
-    top: calc(38% - 21.4vw);
-    mask-image: linear-gradient(transparent, #000 11%, #000 84%, transparent);
-  }
-
+@media (orientation: portrait) {
   :is(#layer .cover, #boot .loadingTitle) {
-    background: linear-gradient(#228ffc 25%, #14a7c4 56%, #003156 99%);
+    --city-art: var(--title-city-portrait, var(--title-city, var(--harbor-portrait, none)));
+    background-position: center 22%;
   }
+}
+.brandTitle {
+  /* Reserve the top badge and the bottom controls in both loading and play. */
+  --title-top: max(12vh, calc(var(--cutout-top, env(safe-area-inset-top, 0px)) + 30px));
+  --title-bottom: calc(69vh - var(--cutout-bottom, env(safe-area-inset-bottom, 0px)));
+  position: absolute;
+  top: calc((var(--title-top) + var(--title-bottom)) / 2);
+  left: 50%;
+  /* The wordmark and neon together are 0.60 times the wordmark width. */
+  width: min(80vw, calc((var(--title-bottom) - var(--title-top)) / .60));
+  aspect-ratio: 734 / 302;
+  transform: translate(-50%, -73%);
+  background: var(--wordmark) center / contain no-repeat;
+  filter: drop-shadow(0 5px 5px #03132ec9);
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+.brandTitle::after {
+  content: '';
+  position: absolute;
+  top: 88%;
+  left: 4%;
+  width: 88%;
+  aspect-ratio: 4880 / 1280;
+  background: var(--landmark-neon, none) center / contain no-repeat;
+}
+@media (max-height: 420px) {
+  .brandTitle { --title-bottom: calc(64vh - var(--cutout-bottom, env(safe-area-inset-bottom, 0px))); }
+}
+/* The menu already scales with the viewport. Avoid shrinking its three columns twice. */
+@media (aspect-ratio > 4/5) and (max-width: 450px) {
+  #layer .cover .actions:has([data-do='guestRestart']) { width: 504px; }
+}
+@media (orientation: portrait) {
   .brandTitle {
-    width: min(46vw, 34vh);
+    /* Keep the script in the open sky above the right spire. */
+    --title-top: max(6.5vh, calc(var(--cutout-top, env(safe-area-inset-top, 0px)) + 30px));
+    --title-bottom: 33vh;
+    width: min(90vw, calc((var(--title-bottom) - var(--title-top)) / .60));
   }
 }
-@media (max-width: 500px) {
-  .brandTitle { top: calc(var(--title-inset) + 32px); }
-}
-@media (max-aspect-ratio: 4/5) {
-
-  :is(#layer .cover, #boot .loadingTitle) {
-    background:
-      linear-gradient(transparent 62%, #002d577a 100%),
-      var(--harbor-portrait, linear-gradient(#42c0ff, #076997)) 50% 56% / cover;
-  }
-
-  :is(#layer .cover, #boot .loadingTitle)::before {
-    display: none;
-  }
-  .brandTitle {
-    /* Allow for the version badge and the aircraft in the 56%-anchored crop.
-       The wordmark and script together are 0.60 times the wordmark width. */
-    --title-top: max(5vh, calc(var(--title-inset) + 32px));
-    --sky-bottom: min(32vh, 56vh - 41vw);
-    top: var(--title-top);
-    width: min(84vw, calc((var(--sky-bottom) - var(--title-top)) / .6));
-    left: 52%;
-  }
-}
-:root{--wordmark:url(./assets/0fb0034760408925b6424d7fc905ce01cf0e21519bb89bacab9fb5f301193e95.svg)}:root{--landmark-neon:url(./assets/97936327ae13253b50b2f54f857da923fd666e8fb5baf169a3fdabec9cdc3d57.webp)}:root{--studio-logo:url(./assets/36adbb8c9a06f8744bd4b9997c7bb5cd334985090e0062a4772ec6044701d9de.png)}:root{--harbor-portrait:url(./assets/800e0b4867b8e350bd2332d91cb43efc2c7c2f98af62db4f5acff8dddff32fd8.webp)}:root{--harbor:url(./assets/b5ae207c583fa6c9090fdefe348ac3627372d59aeff6541d6008d0406e70debd.webp)}:root{--visit-portrait:url(./assets/b09790b2c691b26e2bf54c4ed193210621612058622aacee131761b311abe32e.webp)}:root{--visit:url(./assets/0e6b86662975850c81b11e7813f2152313b388fa9eb97e5481340c41795ea64f.webp)}:root{--visit-wheel:url(./assets/cf3dbf78c26eb6faa1c15e9b723b31c82e03feed7f868c6ad9cb543e39e34a2c.webp)}:root{--visit-wheel-portrait:url(./assets/04028083e99fdb2978f52a8a26d277d53760df3d241d758912446e256806b1a7.webp)}:root{--visit-windmills:url(./assets/d1e3c968791317980ac4009e24c386502324ed04b74394f61fe82d7adb843e04.webp)}:root{--visit-windmills-portrait:url(./assets/1e780270ddd9458570400407dfc899be0a819fdbea0947aca19ea61dc16243d8.webp)}:root{--visit-liberty:url(./assets/13575bbf70028804490c5aaefeb407ec14f47a4fcba26aba11c34ac505f756ac.webp)}:root{--visit-liberty-portrait:url(./assets/d9deb5a1ab68a297fa9a36b39c7c8bef3c422e51de9397f1966a8bcd0c81e67d.webp)}:root{--visit-palace:url(./assets/05667d2b98c8d7b3ba3d3b090e096c126157c63666219300e0494c31ce9754ba.webp)}:root{--visit-palace-portrait:url(./assets/fa2d603bf79eb5af1f48cac266d7f46057594e508020dedbdff4f611e81a581e.webp)}:root{--visit-lattice:url(./assets/89bc86546afe92c4257266a6631c85a7c16ea764513230b8caaa4fca08af1e7f.webp)}:root{--visit-lattice-portrait:url(./assets/66bb4e107843ef02428a84e8e8936aac95595a52534607fa284cd707c492ed87.webp)}:root{--visit-skyBay:url(./assets/e054cbead8d86d5810cb3f98623b86f58ad3d770de5538c230324752679c6a21.webp)}:root{--visit-skyBay-portrait:url(./assets/323781bde83a4afe6ace040b0360b1f48e4b2fa0067ac74b600175663ac60f36.webp)}:root{--visit-burj:url(./assets/2b369ff904340b6e214dcb35cc1219b5ed9f5d6916f8eb47614ca341a864679a.webp)}:root{--visit-burj-portrait:url(./assets/8fb7335df1d690bc36d4dcd742f064bec0c3aa76e9bce809837ab07f6c3348d6.webp)}</style></head><body>
+:root{--wordmark:url(./assets/0fb0034760408925b6424d7fc905ce01cf0e21519bb89bacab9fb5f301193e95.svg)}:root{--landmark-neon:url(./assets/97936327ae13253b50b2f54f857da923fd666e8fb5baf169a3fdabec9cdc3d57.webp)}:root{--title-city:url(./assets/c531243b5e5f01768881b7cd2ceb11e6ae2a672b7e3b6abdf07ff3698a9e7626.webp)}:root{--title-city-portrait:url(./assets/c7a3c30eeb63ab7fe2513b0d0850cf322b8f87759a66d5b7762df609a363b630.webp)}:root{--studio-logo:url(./assets/36adbb8c9a06f8744bd4b9997c7bb5cd334985090e0062a4772ec6044701d9de.png)}:root{--harbor-portrait:url(./assets/800e0b4867b8e350bd2332d91cb43efc2c7c2f98af62db4f5acff8dddff32fd8.webp)}:root{--harbor:url(./assets/b5ae207c583fa6c9090fdefe348ac3627372d59aeff6541d6008d0406e70debd.webp)}:root{--visit-portrait:url(./assets/b09790b2c691b26e2bf54c4ed193210621612058622aacee131761b311abe32e.webp)}:root{--visit:url(./assets/0e6b86662975850c81b11e7813f2152313b388fa9eb97e5481340c41795ea64f.webp)}:root{--visit-wheel:url(./assets/cf3dbf78c26eb6faa1c15e9b723b31c82e03feed7f868c6ad9cb543e39e34a2c.webp)}:root{--visit-wheel-portrait:url(./assets/04028083e99fdb2978f52a8a26d277d53760df3d241d758912446e256806b1a7.webp)}:root{--visit-windmills:url(./assets/d1e3c968791317980ac4009e24c386502324ed04b74394f61fe82d7adb843e04.webp)}:root{--visit-windmills-portrait:url(./assets/1e780270ddd9458570400407dfc899be0a819fdbea0947aca19ea61dc16243d8.webp)}:root{--visit-liberty:url(./assets/13575bbf70028804490c5aaefeb407ec14f47a4fcba26aba11c34ac505f756ac.webp)}:root{--visit-liberty-portrait:url(./assets/d9deb5a1ab68a297fa9a36b39c7c8bef3c422e51de9397f1966a8bcd0c81e67d.webp)}:root{--visit-palace:url(./assets/05667d2b98c8d7b3ba3d3b090e096c126157c63666219300e0494c31ce9754ba.webp)}:root{--visit-palace-portrait:url(./assets/fa2d603bf79eb5af1f48cac266d7f46057594e508020dedbdff4f611e81a581e.webp)}:root{--visit-lattice:url(./assets/89bc86546afe92c4257266a6631c85a7c16ea764513230b8caaa4fca08af1e7f.webp)}:root{--visit-lattice-portrait:url(./assets/66bb4e107843ef02428a84e8e8936aac95595a52534607fa284cd707c492ed87.webp)}:root{--visit-skyBay:url(./assets/e054cbead8d86d5810cb3f98623b86f58ad3d770de5538c230324752679c6a21.webp)}:root{--visit-skyBay-portrait:url(./assets/323781bde83a4afe6ace040b0360b1f48e4b2fa0067ac74b600175663ac60f36.webp)}:root{--visit-burj:url(./assets/2b369ff904340b6e214dcb35cc1219b5ed9f5d6916f8eb47614ca341a864679a.webp)}:root{--visit-burj-portrait:url(./assets/8fb7335df1d690bc36d4dcd742f064bec0c3aa76e9bce809837ab07f6c3348d6.webp)}</style></head><body>
 <div id="boot" role="status">
   <div class="loadingTitle">
     <div class="brandTitle" role="img" aria-label="Factory Tycoon: Landmark City"></div>
@@ -438,7 +414,7 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/0b97ba7955e8065ea4db6a421666e3d71259bcde5d2deb9543d1a440e53db67e.js","game":"./assets/3dbcb1962b92a692e3c246608fd43dfdc586de5398a64b830213e24dd6cc6205.js","wiki":"./assets/147b311dd8b91f2dbb0d766ed181a90123b523ffd8e041b10264cb6ea0d3b42c.js","styles":"./assets/1f522f513e5d0673b5423b4fad914e5013351eb47f16999be38c319425196584.css"})</script></body></html>
+})({"packs":"./assets/0b97ba7955e8065ea4db6a421666e3d71259bcde5d2deb9543d1a440e53db67e.js","game":"./assets/aa5f55f02ed405c96f0712ddf9b427e74534a1bdbbd8a07008a22e1304af3b2c.js","wiki":"./assets/147b311dd8b91f2dbb0d766ed181a90123b523ffd8e041b10264cb6ea0d3b42c.js","styles":"./assets/1f522f513e5d0673b5423b4fad914e5013351eb47f16999be38c319425196584.css"})</script></body></html>
 
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
