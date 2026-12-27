@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="255db70537d4f577084b975d4ae66b22d41233c95b91ba5ca2ea6db47411eee7"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="925ba0a1531b8935abf0c327e31664cafbd921860465bed7a2d2c697ede23bcb"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -145,23 +145,29 @@
   box-sizing: border-box;
   height: clamp(12px, 1.2vw, 17px);
   margin-top: 12px;
-  border: 2px solid #062744;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #011b35;
-  box-shadow: 0 1px #ffffff35;
+  display: grid;
+  place-items: center;
 }
 .loadingTrack::after {
   content: '';
   display: block;
-  height: 100%;
-  width: 40%;
-  border-radius: inherit;
-  background: linear-gradient(#ffed91, #ffae1c);
-  animation: titleSweep 1.55s ease-in-out infinite alternate;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  color: rgb(255 255 255 / 24%);
+  background-color: #fff;
+  box-shadow: -36px 0 #fff, -18px 0 #fff, 18px 0 #fff, 36px 0 #fff;
 }
-@keyframes titleSweep {
-  to { transform: translateX(150%); }
+@media (prefers-reduced-motion: no-preference) {
+  .loadingTrack::after { animation: loadingDots 1.5s ease-in-out infinite; }
+}
+/* The element is the middle dot. Only the opacity of each fixed dot changes. */
+@keyframes loadingDots {
+  0%, 100% { background-color: currentColor; box-shadow: -36px 0 #fff, -18px 0, 18px 0, 36px 0; }
+  20% { background-color: currentColor; box-shadow: -36px 0, -18px 0 #fff, 18px 0, 36px 0; }
+  40% { background-color: #fff; box-shadow: -36px 0, -18px 0, 18px 0, 36px 0; }
+  60% { background-color: currentColor; box-shadow: -36px 0, -18px 0, 18px 0 #fff, 36px 0; }
+  80% { background-color: currentColor; box-shadow: -36px 0, -18px 0, 18px 0, 36px 0 #fff; }
 }
 @media (max-height: 420px) {
   #boot .loadingPanel {
@@ -172,7 +178,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #boot .studioScreen { display: none; }
-  .loadingTrack::after { animation: none; width: 100%; }
 }
 :is(#layer .cover, #boot .loadingTitle) {
   background-color: #1188cb;
@@ -183,25 +188,33 @@
   isolation: isolate;
 }
 .brandTitle {
+  --title-inset: var(--cutout-top, env(safe-area-inset-top, 0px));
   background: var(--wordmark) center / contain no-repeat;
   position: absolute;
-  width: min(42vw, 78vh);
+  width: min(37vw, 61vh);
   aspect-ratio: 734/302;
-  top: 23%;
+  top: max(4vh, calc(var(--title-inset) + 6px));
   left: 52.6%;
-  transform: translate(-50%, -50%);
+  transform: translateX(-50%);
   filter: drop-shadow(0 6px 4px #002d5f45);
   margin: 0;
   padding: 0;
   pointer-events: none;
 }
+/* Centre the script on TYCOON, excluding the lightning bolt. */
+.brandTitle::after {
+  content: '';
+  position: absolute;
+  top: 91%;
+  left: 2.8%;
+  width: 86%;
+  aspect-ratio: 4880 / 1280;
+  background: var(--landmark-neon, none) center / contain no-repeat;
+}
 @media (min-aspect-ratio: 19/10) {
 
   :is(#layer .cover, #boot .loadingTitle) {
     background-position: center 46%;
-  }
-  .brandTitle {
-    top: 21%;
   }
 }
 @media (max-aspect-ratio: 8/5) {
@@ -219,10 +232,6 @@
     background: var(--harbor, linear-gradient(#42c0ff, #076997)) center / cover;
     mask-image: linear-gradient(#000 84%, transparent);
   }
-  .brandTitle {
-    top: 12.7vw;
-    width: 41vw;
-  }
 }
 @media (max-aspect-ratio: 6/5) {
 
@@ -235,10 +244,11 @@
     background: linear-gradient(#228ffc 25%, #14a7c4 56%, #003156 99%);
   }
   .brandTitle {
-    top: 16%;
-    width: 49vw;
-    left: 55%;
+    width: min(46vw, 34vh);
   }
+}
+@media (max-width: 500px) {
+  .brandTitle { top: calc(var(--title-inset) + 32px); }
 }
 @media (max-aspect-ratio: 4/5) {
 
@@ -252,15 +262,19 @@
     display: none;
   }
   .brandTitle {
-    top: max(16%, calc(var(--cutout-top, env(safe-area-inset-top, 0px)) + min(17.3vw, 11.1vh) + 10px));
-    width: min(84vw, 54vh);
+    /* Allow for the version badge and the aircraft in the 56%-anchored crop.
+       The wordmark and script together are 0.60 times the wordmark width. */
+    --title-top: max(5vh, calc(var(--title-inset) + 32px));
+    --sky-bottom: min(32vh, 56vh - 41vw);
+    top: var(--title-top);
+    width: min(84vw, calc((var(--sky-bottom) - var(--title-top)) / .6));
     left: 52%;
   }
 }
-:root{--wordmark:url(./assets/0fb0034760408925b6424d7fc905ce01cf0e21519bb89bacab9fb5f301193e95.svg)}:root{--studio-logo:url(./assets/36adbb8c9a06f8744bd4b9997c7bb5cd334985090e0062a4772ec6044701d9de.png)}:root{--harbor-portrait:url(./assets/800e0b4867b8e350bd2332d91cb43efc2c7c2f98af62db4f5acff8dddff32fd8.webp)}:root{--harbor:url(./assets/b5ae207c583fa6c9090fdefe348ac3627372d59aeff6541d6008d0406e70debd.webp)}:root{--visit-portrait:url(./assets/b09790b2c691b26e2bf54c4ed193210621612058622aacee131761b311abe32e.webp)}:root{--visit:url(./assets/0e6b86662975850c81b11e7813f2152313b388fa9eb97e5481340c41795ea64f.webp)}:root{--visit-wheel:url(./assets/cf3dbf78c26eb6faa1c15e9b723b31c82e03feed7f868c6ad9cb543e39e34a2c.webp)}:root{--visit-wheel-portrait:url(./assets/04028083e99fdb2978f52a8a26d277d53760df3d241d758912446e256806b1a7.webp)}:root{--visit-windmills:url(./assets/d1e3c968791317980ac4009e24c386502324ed04b74394f61fe82d7adb843e04.webp)}:root{--visit-windmills-portrait:url(./assets/1e780270ddd9458570400407dfc899be0a819fdbea0947aca19ea61dc16243d8.webp)}:root{--visit-liberty:url(./assets/13575bbf70028804490c5aaefeb407ec14f47a4fcba26aba11c34ac505f756ac.webp)}:root{--visit-liberty-portrait:url(./assets/d9deb5a1ab68a297fa9a36b39c7c8bef3c422e51de9397f1966a8bcd0c81e67d.webp)}:root{--visit-palace:url(./assets/05667d2b98c8d7b3ba3d3b090e096c126157c63666219300e0494c31ce9754ba.webp)}:root{--visit-palace-portrait:url(./assets/fa2d603bf79eb5af1f48cac266d7f46057594e508020dedbdff4f611e81a581e.webp)}:root{--visit-lattice:url(./assets/89bc86546afe92c4257266a6631c85a7c16ea764513230b8caaa4fca08af1e7f.webp)}:root{--visit-lattice-portrait:url(./assets/66bb4e107843ef02428a84e8e8936aac95595a52534607fa284cd707c492ed87.webp)}:root{--visit-skyBay:url(./assets/e054cbead8d86d5810cb3f98623b86f58ad3d770de5538c230324752679c6a21.webp)}:root{--visit-skyBay-portrait:url(./assets/323781bde83a4afe6ace040b0360b1f48e4b2fa0067ac74b600175663ac60f36.webp)}:root{--visit-burj:url(./assets/2b369ff904340b6e214dcb35cc1219b5ed9f5d6916f8eb47614ca341a864679a.webp)}:root{--visit-burj-portrait:url(./assets/8fb7335df1d690bc36d4dcd742f064bec0c3aa76e9bce809837ab07f6c3348d6.webp)}</style></head><body>
+:root{--wordmark:url(./assets/0fb0034760408925b6424d7fc905ce01cf0e21519bb89bacab9fb5f301193e95.svg)}:root{--landmark-neon:url(./assets/97936327ae13253b50b2f54f857da923fd666e8fb5baf169a3fdabec9cdc3d57.webp)}:root{--studio-logo:url(./assets/36adbb8c9a06f8744bd4b9997c7bb5cd334985090e0062a4772ec6044701d9de.png)}:root{--harbor-portrait:url(./assets/800e0b4867b8e350bd2332d91cb43efc2c7c2f98af62db4f5acff8dddff32fd8.webp)}:root{--harbor:url(./assets/b5ae207c583fa6c9090fdefe348ac3627372d59aeff6541d6008d0406e70debd.webp)}:root{--visit-portrait:url(./assets/b09790b2c691b26e2bf54c4ed193210621612058622aacee131761b311abe32e.webp)}:root{--visit:url(./assets/0e6b86662975850c81b11e7813f2152313b388fa9eb97e5481340c41795ea64f.webp)}:root{--visit-wheel:url(./assets/cf3dbf78c26eb6faa1c15e9b723b31c82e03feed7f868c6ad9cb543e39e34a2c.webp)}:root{--visit-wheel-portrait:url(./assets/04028083e99fdb2978f52a8a26d277d53760df3d241d758912446e256806b1a7.webp)}:root{--visit-windmills:url(./assets/d1e3c968791317980ac4009e24c386502324ed04b74394f61fe82d7adb843e04.webp)}:root{--visit-windmills-portrait:url(./assets/1e780270ddd9458570400407dfc899be0a819fdbea0947aca19ea61dc16243d8.webp)}:root{--visit-liberty:url(./assets/13575bbf70028804490c5aaefeb407ec14f47a4fcba26aba11c34ac505f756ac.webp)}:root{--visit-liberty-portrait:url(./assets/d9deb5a1ab68a297fa9a36b39c7c8bef3c422e51de9397f1966a8bcd0c81e67d.webp)}:root{--visit-palace:url(./assets/05667d2b98c8d7b3ba3d3b090e096c126157c63666219300e0494c31ce9754ba.webp)}:root{--visit-palace-portrait:url(./assets/fa2d603bf79eb5af1f48cac266d7f46057594e508020dedbdff4f611e81a581e.webp)}:root{--visit-lattice:url(./assets/89bc86546afe92c4257266a6631c85a7c16ea764513230b8caaa4fca08af1e7f.webp)}:root{--visit-lattice-portrait:url(./assets/66bb4e107843ef02428a84e8e8936aac95595a52534607fa284cd707c492ed87.webp)}:root{--visit-skyBay:url(./assets/e054cbead8d86d5810cb3f98623b86f58ad3d770de5538c230324752679c6a21.webp)}:root{--visit-skyBay-portrait:url(./assets/323781bde83a4afe6ace040b0360b1f48e4b2fa0067ac74b600175663ac60f36.webp)}:root{--visit-burj:url(./assets/2b369ff904340b6e214dcb35cc1219b5ed9f5d6916f8eb47614ca341a864679a.webp)}:root{--visit-burj-portrait:url(./assets/8fb7335df1d690bc36d4dcd742f064bec0c3aa76e9bce809837ab07f6c3348d6.webp)}</style></head><body>
 <div id="boot" role="status">
   <div class="loadingTitle">
-    <div class="brandTitle" role="img" aria-label="Factory Tycoon"></div>
+    <div class="brandTitle" role="img" aria-label="Factory Tycoon: Landmark City"></div>
     <div class="loadingPanel">
       <div class="loadingTip"></div>
       <div class="loadingTrack" aria-hidden="true"></div>
@@ -424,7 +438,7 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/0b97ba7955e8065ea4db6a421666e3d71259bcde5d2deb9543d1a440e53db67e.js","game":"./assets/ed6a12ba53b2921645552446d62d49915d493f8703a32188e7eedb0437a644d2.js","wiki":"./assets/147b311dd8b91f2dbb0d766ed181a90123b523ffd8e041b10264cb6ea0d3b42c.js","styles":"./assets/690290e1c172e0483f0c8cfd574c9e12d918b06cbacc8685589271e7d8c02b49.css"})</script></body></html>
+})({"packs":"./assets/0b97ba7955e8065ea4db6a421666e3d71259bcde5d2deb9543d1a440e53db67e.js","game":"./assets/3dbcb1962b92a692e3c246608fd43dfdc586de5398a64b830213e24dd6cc6205.js","wiki":"./assets/147b311dd8b91f2dbb0d766ed181a90123b523ffd8e041b10264cb6ea0d3b42c.js","styles":"./assets/1f522f513e5d0673b5423b4fad914e5013351eb47f16999be38c319425196584.css"})</script></body></html>
 
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
