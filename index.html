@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="938f30aa00608e4e4b690535f8dbb752e72ad2fdf96bedb57f276783ebc67093"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="491ec21331c7892063a8cfff6fb335908b9d6f4e171a0d59a746f95f3bd12783"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -257,7 +257,7 @@
     left: 52%;
   }
 }
-:root{--wordmark:url(./assets/0fb0034760408925b6424d7fc905ce01cf0e21519bb89bacab9fb5f301193e95.svg)}:root{--studio-logo:url(./assets/36adbb8c9a06f8744bd4b9997c7bb5cd334985090e0062a4772ec6044701d9de.png)}:root{--harbor-portrait:url(./assets/800e0b4867b8e350bd2332d91cb43efc2c7c2f98af62db4f5acff8dddff32fd8.webp)}:root{--harbor:url(./assets/b5ae207c583fa6c9090fdefe348ac3627372d59aeff6541d6008d0406e70debd.webp)}</style></head><body>
+:root{--wordmark:url(./assets/0fb0034760408925b6424d7fc905ce01cf0e21519bb89bacab9fb5f301193e95.svg)}:root{--studio-logo:url(./assets/36adbb8c9a06f8744bd4b9997c7bb5cd334985090e0062a4772ec6044701d9de.png)}:root{--harbor-portrait:url(./assets/800e0b4867b8e350bd2332d91cb43efc2c7c2f98af62db4f5acff8dddff32fd8.webp)}:root{--harbor:url(./assets/b5ae207c583fa6c9090fdefe348ac3627372d59aeff6541d6008d0406e70debd.webp)}:root{--visit-portrait:url(./assets/1670827859b1a261964dc26ac6342d93742f518a2f8eb126f6a04a1b77d9a8cd.webp)}:root{--visit:url(./assets/3917d69b48caf950547a9ff8fd3ba0be334c11b2aded3fcf026a430f28919669.webp)}</style></head><body>
 <div id="boot" role="status">
   <div class="loadingTitle">
     <div class="brandTitle" role="img" aria-label="Factory Tycoon"></div>
@@ -306,6 +306,8 @@
       '駅に届けた荷物はどこへ？ 列車を見ると、クレーンが貨車に積み込む様子が見られます。',
       '送到车站的货物去哪儿了？查看列车，就能看到起重机把货物装上车厢。'],
   ]
+  // The boot script runs before the bundled UI. Visits use the same localized pool.
+  window.factoryLoadingTips = tips
   const line = boot.querySelector('.loadingTip')
   boot.setAttribute('aria-label', ['공장을 준비하고 있어요', 'Getting your factory ready', '工場を準備しています', '正在准备工厂'][language])
   let index = Math.floor(Math.random() * tips.length)
@@ -422,7 +424,7 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/a61bd1b19d6ad6d56955d1d0c0da914238b7b9339e2518af7823964fbf21d3e3.js","game":"./assets/ad9aa4b3227d126b037a5d04abe1a84492d78594d0ba32b4c36893062feb816f.js","wiki":"./assets/e96cce2aba6a5243a053949d92f1b36379a45a8a4e744323b98e2117c6fa88a6.js","styles":"./assets/cd41e41ce3cde246ea0a0eaf9530f46457eacab2edc195b24ec31a201d507b32.css"})</script></body></html>
+})({"packs":"./assets/7b552082093b529964a8e49fb9153f67fdb6b40aeed91e308f7f7636ff2e5e62.js","game":"./assets/5fff2f188fc0c69adeb66e7369978c80cb2543c737e5f44811876a3f17eed840.js","wiki":"./assets/29709fa577b093cc2d170d50f0dbe94fb671944c5037cd6390abb43246df5749.js","styles":"./assets/65902e809ebad525c05433c037cf30788ccebd3936ace99cafc5b1b4188dbdcb.css"})</script></body></html>
 
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
