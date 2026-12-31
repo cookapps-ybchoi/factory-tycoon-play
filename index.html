@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="60c59d8e0b0133a84c4e59eeb99706ac919fadcb2536f88fab3e62b1b52b2031"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="2002b760b0a930e38404ca81f7fb7f98f4cf018b9404e9c8755ed5dc354901bd"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -179,6 +179,29 @@
 @media (prefers-reduced-motion: reduce) {
   #boot .studioScreen { display: none; }
 }
+#boot .bootError {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+  max-width: 420px;
+  padding: 24px 16px;
+}
+#boot .bootError p { margin: 0; }
+#boot .bootError button {
+  min-width: 168px;
+  height: 52px;
+  padding: 0 24px;
+  border: 0;
+  border-bottom: 4px solid #2c8a3f;
+  border-radius: 14px;
+  background: #45b75a;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+#boot .bootError button:active:not(:disabled) { transform: translateY(2px); border-bottom-width: 2px; }
+#boot .bootError button:disabled { opacity: .55; }
+#boot .bootError small { color: #8a8f94; font-size: 12px; font-weight: 400; overflow-wrap: anywhere; }
 :is(#layer .cover, #boot .loadingTitle) {
   --city-art: var(--title-city, var(--harbor, none));
   background: linear-gradient(transparent 55%, #01163280 100%),
@@ -414,7 +437,7 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/08005ec1c85051d69099778b5c7e96c5a4abc1c265e669ddf16ee34a7e8da039.js","game":"./assets/78e902661b712ca8547a0ac26dc0c95e0fb69c4dd4578be85d482b9fa9369705.js","wiki":"./assets/3b86f509ac35787a83121b0b6e37f5e39d2b56628b0b602860ccb0e345958dc5.js","styles":"./assets/ea29956dab2a4745a44ff1d7bf881b29d6a7bd366c53bcaef27077934cab8c6b.css"})</script></body></html>
+})({"packs":"./assets/08005ec1c85051d69099778b5c7e96c5a4abc1c265e669ddf16ee34a7e8da039.js","game":"./assets/ef79ea6d21a3ee667199cde1a3b8d06575172854a275f1691949bf6f54d76450.js","wiki":"./assets/2083e78470af50f12964d4253f1bf5b8b5e2567952d91a44c6f0b0499a2c3094.js","styles":"./assets/ea29956dab2a4745a44ff1d7bf881b29d6a7bd366c53bcaef27077934cab8c6b.css"})</script></body></html>
 
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
