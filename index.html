@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta name="ft-build" content="48baff85d661b3ab1ee6cbcecab381a53185e458ecff4db91057b0b6175b16c3"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
+<!doctype html><html lang="ko"><head><meta name="ft-build" content="4a102a63fdd96ed450e73335448da204addcb6f267f14eee0a4b93f6ee8ee8cc"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Factory Tycoon</title><link rel="icon" href="data:,"><style>/* Inline this before the large embedded scene, fonts and pack data. */
 #boot {
   position: fixed;
   inset: 0;
@@ -296,7 +296,7 @@
   }
   // The build writes the languages here and adds their columns below (tools/loading-script.mjs):
   // nothing can be imported this early.
-  const { languages, startLanguage } = { languages: [{"code":"ko","device":"^ko\\b"},{"code":"en","device":"^en\\b"},{"code":"ja","device":"^ja\\b"},{"code":"zh-Hans","device":"^zh\\b"},{"code":"zh-Hant","device":"^zh-(hant|tw|hk|mo)\\b"}], startLanguage: function startLanguage(list, store, tag) {
+  const { languages, startLanguage } = { languages: [{"code":"ko","device":"^ko\\b"},{"code":"en","device":"^en\\b"},{"code":"ja","device":"^ja\\b"},{"code":"zh-Hans","device":"^zh\\b"},{"code":"zh-Hant","device":"^zh-(hant|tw|hk|mo)\\b"},{"code":"de","device":"^de\\b"}], startLanguage: function startLanguage(list, store, tag) {
   try {
     const saved = store().getItem('ft.lang')
     if (saved != null) return list[+saved] ? +saved : 0
@@ -317,37 +317,43 @@
       'Tap the lightning bolt in the last 30 seconds to finish production or construction for free.',
       '生産や建設の残り時間が30秒以内なら、稲妻をタップして無料で完了できます。',
       '生产或建造剩余时间不超过30秒时，点击闪电即可免费完成。',
-      '生產或建造剩下30秒時，按下閃電就能免費完成。'],
+      '生產或建造剩下30秒時，按下閃電就能免費完成。',
+      'Nur noch 30 Sekunden bei Produktion oder Bau? Tipp auf den Blitz, dann ist es gratis fertig.'],
     ['원하는 땅에 동전 표지판이 보이나요? 눌러 보면 땅값과 부족한 금액을 알 수 있어요.',
       'Tap a coin sign to check the price of a plot and see how much more you need.',
       '土地のコイン看板をタップすると、価格と足りない金額がわかります。',
       '点击地块上的金币标牌，就能看到地价和还差多少钱。',
-      '想要的土地上有金幣告示牌嗎？點一下就知道地價和還差多少錢。'],
+      '想要的土地上有金幣告示牌嗎？點一下就知道地價和還差多少錢。',
+      'Siehst du auf deinem Wunschland ein Münzschild? Tipp darauf, dann siehst du den Preis und wie viel dir fehlt.'],
     ['메뉴에서 인벤토리를 열면 자재와 상자, 사용권을 볼 수 있어요.',
       'Open Inventory in the menu to see materials, boxes and tickets.',
       'メニューの持ち物で資材や箱、チケットを確認できます。',
       '打开菜单中的背包，即可查看建材、箱子和使用券。',
-      '從選單打開背包，就能查看建材、箱子和使用券。'],
+      '從選單打開背包，就能查看建材、箱子和使用券。',
+      'Im Menü unter Inventar findest du Baumaterial, Kisten und Tickets.'],
     ['일일 미션을 누르면 그 일을 바로 시작할 수 있는 곳으로 이동해요.',
       'Tap a daily mission to go straight to where you can work on it.',
       'デイリーミッションをタップすると、挑戦できる場所へ移動します。',
       '点击每日任务，即可前往对应的地点。',
-      '點選每日任務，就會直接帶你到能進行那項任務的地方。'],
+      '點選每日任務，就會直接帶你到能進行那項任務的地方。',
+      'Tipp auf eine Tagesmission, dann landest du direkt dort, wo du sie erledigen kannst.'],
     ['상점 간판 옆에서 반짝이는 보석을 찾아보세요. 매일 하나씩 무료로 받을 수 있어요.',
       'Look for the sparkle beside the shop sign. You can claim one free gem each day.',
       'ショップの看板の横に光る宝石を見つけましょう。毎日1個無料でもらえます。',
       '找找商店招牌旁闪闪发光的宝石，每天可以免费领取一颗。',
-      '找找商店招牌旁邊閃閃發亮的寶石吧，每天都能免費領取一顆。'],
+      '找找商店招牌旁邊閃閃發亮的寶石吧，每天都能免費領取一顆。',
+      'Neben dem Shop-Schild funkelt etwas. Dort gibt es jeden Tag ein Juwel gratis.'],
     ['철도역으로 보낸 짐은 어디로 갈까요? 열차 보기에서 크레인이 화차에 싣는 모습을 볼 수 있어요.',
       'Where does your rail cargo go? Watch the train to see the crane load each wagon.',
       '駅に届けた荷物はどこへ？ 列車を見ると、クレーンが貨車に積み込む様子が見られます。',
       '送到车站的货物去哪儿了？查看列车，就能看到起重机把货物装上车厢。',
-      '送到車站的貨物去哪裡了呢？按下查看列車，就能看到起重機把貨物裝上貨車車廂。'],
+      '送到車站的貨物去哪裡了呢？按下查看列車，就能看到起重機把貨物裝上貨車車廂。',
+      'Wohin geht deine Bahnfracht? Unter „Zug ansehen“ siehst du, wie der Kran die Waggons belädt.'],
   ]
   // The boot script runs before the bundled UI. Visits use the same localized pool.
   window.factoryLoadingTips = tips
   const line = boot.querySelector('.loadingTip')
-  boot.setAttribute('aria-label', ['공장을 준비하고 있어요', 'Getting your factory ready', '工場を準備しています', '正在准备工厂', '正在準備工廠'][language])
+  boot.setAttribute('aria-label', ['공장을 준비하고 있어요', 'Getting your factory ready', '工場を準備しています', '正在准备工厂', '正在準備工廠', 'Deine Fabrik wird vorbereitet'][language])
   let index = Math.floor(Math.random() * tips.length)
   function show() {
     line.textContent = tips[index][language]
@@ -462,7 +468,7 @@
     script.onerror = failed
     document.head.append(script)
   }
-})({"packs":"./assets/816a8ce4f96f7fc5fe3d124fbcacc480c70b7af24ce49fb4e64788496413f358.js","game":"./assets/26bfdd4c6a59fd08a84ac36df12c4d5ca90a40eec507f07b9b7cf3d3b3b0ab71.js","wiki":"./assets/be9048ca3cfd4ae07e5ff45c961c8bc4d4e91965fcd3303a482d15357edef8d0.js","styles":"./assets/89ec647b5f9f045df2265f3c9a8bdfccb796ea32798d488326a97d64db9db5cb.css"})</script></body></html>
+})({"packs":"./assets/816a8ce4f96f7fc5fe3d124fbcacc480c70b7af24ce49fb4e64788496413f358.js","game":"./assets/1b0f6547959f74241852c9462ed321e681b7722f11bd72fac03251f610878970.js","wiki":"./assets/a13d2e363a31bb23efa9135c7113c4875186069830bd7f6acd27da6fbe1399b0.js","styles":"./assets/2ddd28a4119ab6d3cc7120ea01f71fbb02b70ca714a9394228fe8d792e212c85.css"})</script></body></html>
 
 <!--This source code is licensed under Apache-2.0 apart from the protobuf library
 which is licensed under BSD-3-Clause, both licenses given below.
